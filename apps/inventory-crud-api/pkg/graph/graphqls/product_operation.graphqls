@@ -1,0 +1,37 @@
+type ProductOperation {
+  id: ID!
+  operation_date: String!
+  product_sku: String!
+  product_id: ID!
+  quantity: Float!
+  unit_price: Float!
+  description: String!
+  supplier: String!
+  from: String!
+  from_location: Location!
+  to: String!
+  to_location: Location!
+  modified_user: String!
+  observations: String
+}
+
+input ProductIdFilter {
+  id: ID!
+}
+
+input ProductOperationFilters {
+  location: LocationFilters
+  product: ProductIdFilter
+  range_date: RangeDateFilter
+}
+
+type ProductOperationsConnection {
+  edges: [ProductOperationsEdge!]!
+  pageInfo: NewPageInfo!
+  totalCount: Int!
+}
+
+type ProductOperationsEdge {
+  cursor: Int!
+  node: ProductOperation!
+}

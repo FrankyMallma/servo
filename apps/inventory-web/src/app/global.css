@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+@import "tailwindcss";
+@import "../../../../libs/react-ui-components/src/global.css";
+@source "../../../../libs/react-ui-components/src/**/*.{ts,tsx,js,jsx}";
+
+/* 1. DEFINE YOUR CUSTOM THEME VARIABLES */
+@theme inline {
+  /* Background */
+  --color-background: #ffffff;
+  --color-on-background: #000000;
+
+  /* Error */
+  --color-error: #b7170a;
+  --color-error-container: #db3422;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #fffbff;
+
+  /* Outline */
+  --color-outline: #75777b;
+  --color-outline-variant: #c5c6ca;
+
+  /* Primary */
+  --color-inverse-primary: #9da1ff;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #7e82a4;
+  --color-primary: #000000;
+  --color-primary-container: #151936;
+
+  /* Scrim */
+  --color-scrim: #000000;
+
+  /* Secondary */
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #f8efff;
+  --color-secondary: #6d0fe6;
+  --color-secondary-container: #863dff;
+
+  /* Shadow */
+  --color-shadow: #000000;
+
+  /* Surface */
+  --color-inverse-on-surface: #f4f0ef;
+  --color-inverse-surface: #313030;
+  --color-on-surface: #1c1b1b;
+  --color-on-surface-variant: #45474a;
+  --color-surface: #fcf8f8;
+  --color-surface-tint: #5d5f5f;
+  --color-surface-variant: #e0e2f0;
+
+  /* Tertiary */
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #5a7300;
+  --color-tertiary: #506600;
+  --color-tertiary-container: #cdfe33;
+
+  /* Custom Utilities */
+  --spacing-custom: 1200px;
+}
+
+/* 2. DEFINE YOUR CUSTOM COMPONENT CLASSES */
+@layer components {
+  .t-body-large {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: 0.04px;
+  }
+  .t-body-medium {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 0.02px;
+  }
+  .t-body-small {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.04px;
+  }
+  .t-button {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 0.4px;
+  }
+  .t-display-large {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 700;
+    font-size: 57px;
+    line-height: 1.2;
+    letter-spacing: 0px;
+  }
+  .t-display-medium {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 700;
+    font-size: 45px;
+    line-height: 1.2;
+    letter-spacing: 0px;
+  }
+  .t-display-small {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: 0px;
+  }
+  .t-headline-large {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: 0px;
+  }
+  .t-headline-medium {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: 0px;
+  }
+  .t-headline-small {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: 0px;
+  }
+  .t-label-large {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 0.01px;
+  }
+  .t-label-medium {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.05px;
+  }
+  .t-label-small {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.05px;
+  }
+  .t-title-large {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0px;
+  }
+  .t-title-medium {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: 0.01px;
+  }
+  .t-title-small {
+    font-family: "DM Sans Variable", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 0.01px;
+  }
+}
+
+/* 3. OPTIONAL: THEME EXTENSIONS */
+@theme inline {
+  /* If you want to use your typography as tailwind utilities (e.g., class="font-dm-sans") */
+  --font-dm-sans: "DM Sans Variable", sans-serif;
+}

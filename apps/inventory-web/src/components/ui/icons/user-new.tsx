@@ -1,0 +1,20 @@
+import { SVGProps } from "react";
+
+export function UserNewIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 16 16"
+      {...props}
+    >
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        d="M11.5 8V4.5m0 0V4m0 .5c0 .5 2 2.5 2 3m0-3.5v3.5m0 0V8m-11 6v-.5a4 4 0 0 1 4-4h1a4 4 0 0 1 4 4v.5m-2-9a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0Z"
+      />
+    </svg>
+  );
+}

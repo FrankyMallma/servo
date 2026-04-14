@@ -1,0 +1,56 @@
+{
+  "name": "@servotec/inventory-crud-api",
+  "version": "1.0.0",
+  "private": true,
+  "nx": {
+    "name": "inventory-crud-api",
+    "projectType": "application",
+    "sourceRoot": "apps/inventory-crud-api",
+    "tags": [],
+    "targets": {
+      "build": {
+        "executor": "@nx-go/nx-go:build",
+        "options": {
+          "main": "{projectRoot}/main.go"
+        }
+      },
+      "serve": {
+        "executor": "@nx-go/nx-go:serve",
+        "options": {
+          "cmd": "gow",
+          "main": "{projectRoot}/cmd/main.go"
+        }
+      },
+      "test": {
+        "executor": "@nx-go/nx-go:test"
+      },
+      "lint": {
+        "executor": "@nx-go/nx-go:lint"
+      },
+      "deploy": {
+        "executor": "nx:run-commands",
+        "options": {
+          "parallel": false
+        },
+        "configurations": {
+          "testing": {
+            "commands": [
+              "echo 'Construyendo y subiendo API de Go (Testing)...'",
+              "docker buildx build -t registry.levelstudio.pe/servotec-inventory-crud-api-dev -f docker/Dockerfile.crud.dev . --build-arg APP_NAME=\"inventory-crud-api\" --platform=\"linux/arm64\" --push",
+              "echo 'Avisando a Portainer para Testing...'",
+              "curl -X POST -L -s -H \"Authorization: Bearer $WATCHTOWER_TOKEN\" \"https://watchtower.four.levelstudio.pe/v1/update?image=registry.levelstudio.pe/servotec-inventory-crud-api-dev:latest\""
+            ]
+          },
+          "production": {
+            "commands": [
+              "echo 'Construyendo y subiendo API de Go (Producción)...'",
+              "docker buildx build -t registry.levelstudio.pe/servotec-inventory-crud-api -f docker/Dockerfile.crud.prod . --build-arg APP_NAME=\"inventory-crud-api\" --platform=\"linux/arm64\" --push",
+              "echo 'Avisando a Portainer para Producción...'",
+              "curl -X POST -L -s -H \"Authorization: Bearer $WATCHTOWER_TOKEN\" \"https://watchtower.four.levelstudio.pe/v1/update?image=registry.levelstudio.pe/servotec-inventory-crud-api:latest\""
+            ]
+          }
+        }
+      }
+    }
+  }
+}

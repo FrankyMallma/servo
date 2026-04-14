@@ -1,0 +1,72 @@
+directive @hasRole(role: Role!) on FIELD_DEFINITION
+directive @hasAnyRole(roles: [Role!]!) on FIELD_DEFINITION
+
+scalar Upload
+
+enum Role {
+  Guest
+  Production
+  Sales
+  System
+}
+
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}
+
+type Query {
+  supplier_connection(
+    filters: SupplierFilters
+    all: Boolean
+    first: Int = 45
+    after: Int
+  ): SuppliersConnection! @hasAnyRole(roles: [Production, System])
+  products_connection(
+    filters: ProductFilters
+    all: Boolean
+    first: Int = 45
+    after: Int
+  ): ProductsConnection! @hasAnyRole(roles: [Production, System, Sales])
+  product(product_id: ID!): Product! @hasAnyRole(roles: [Production, Sales])
+  supplier(id: ID!): Supplier! @hasRole(role: Production)
+  locations: [Location!]! @hasRole(role: Production)
+  categories: [Category!]! @hasAnyRole(roles: [Production, Sales])
+  product_operations_connection(
+    filters: ProductOperationFilters
+    all: Boolean
+    first: Int = 45
+    after: Int
+  ): ProductOperationsConnection! @hasAnyRole(roles: [Production, Sales])
+  properties(filters: PropertyFilters): [Property!]!
+    @hasAnyRole(roles: [Production, Sales])
+  product_properties(product_id: ID!): [ProductProperty!]!
+    @hasAnyRole(roles: [Production, Sales])
+}
+
+type Mutation {
+  create_supplier(input: NewSupplier!): Supplier! @hasRole(role: Production)
+  delete_supplier(id: ID!): Supplier! @hasRole(role: Production)
+  update_supplier(id: ID!, input: UpdateSupplier!): Supplier!
+    @hasRole(role: Production)
+  create_product(input: NewProduct!): Product! @hasRole(role: Production)
+  delete_product(id: ID!): Product! @hasRole(role: Production)
+  update_product(id: ID!, input: UpdateProduct!): Product!
+    @hasRole(role: Production)
+  create_property(input: NewProperty!): Property! @hasRole(role: Production)
+  create_product_property(input: NewProductProperty!): Product!
+    @hasRole(role: Production)
+  update_product_property(id: ID!, input: UpdateProductProperty!): Product!
+    @hasRole(role: Production)
+  delete_product_property(id: ID!): Product! @hasRole(role: Production)
+  delete_product_operation(id: ID!): ProductOperation!
+    @hasRole(role: Production)
+}
+
+type Subscription {
+  create_product: Product! @hasRole(role: Guest)
+  update_product: Product! @hasRole(role: Guest)
+  delete_product: Product! @hasRole(role: Guest)
+  delete_product_operation: ProductOperation! @hasRole(role: Guest)
+}

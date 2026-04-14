@@ -1,0 +1,101 @@
+variables:
+  NODE_VERSION: 20.9.0
+  # Estas variables se quedan para que los Runners de la nube
+  # (como verify_mr) funcionen sin problemas.
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+
+.install_deps: &install_deps
+  - apk add --no-cache docker-cli docker-cli-buildx curl go python3 git
+  - env UV_INSTALL_DIR="/usr/local/bin" curl -LsSf https://astral.sh/uv/install.sh | sh
+  - npm i -g pnpm@10
+  - pnpm config set store-dir .pnpm-store
+  # Add this line to ensure scripts run for the allowed packages
+  - pnpm install --frozen-lockfile
+
+default:
+  image: node:${NODE_VERSION}-alpine
+  services:
+    - docker:24.0.5-dind
+  before_script:
+    - *install_deps
+
+cache:
+  key:
+    files:
+      - pnpm-lock.yaml
+  paths:
+    - .pnpm-store/
+    - node_modules/
+    - .nx/cache/
+    # Caché de Go
+    - .go/pkg/mod/
+    - .go/cache/
+    # Caché de Python/uv
+    - .uv-cache/
+
+stages:
+  - verify
+  - deploy_testing
+  - deploy_production
+
+# ----------------------------------------------------
+# 1. VERIFICACIÓN (Se ejecuta rápido en la Nube)
+# ----------------------------------------------------
+verify_mr:
+  stage: verify
+  only:
+    - merge_requests
+  script:
+    - git fetch --no-tags origin $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+    - pnpm exec nx affected -t lint --base=origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME --head=HEAD
+
+# ----------------------------------------------------
+# 2. ENTORNO DE TESTING (En tu office-pc)
+# ----------------------------------------------------
+deploy_to_testing:
+  stage: deploy_testing
+  # Redirigimos el trabajo a tu máquina
+  tags:
+    - office-pc
+  only:
+    - main
+  environment:
+    name: testing
+  # APAGAMOS la configuración de la nube para usar tu Docker local
+  variables:
+    DOCKER_HOST: ""
+    DOCKER_TLS_CERTDIR: ""
+  services: []
+  before_script:
+    - *install_deps
+    - echo "$LEVEL_REGISTRY_PASS" | docker login -u "$LEVEL_REGISTRY_USER" --password-stdin $LEVEL_REGISTRY_URL
+    - docker buildx create --use --name multiarch-builder
+  script:
+    - pnpm exec nx affected -t deploy --configuration=testing --base=HEAD~1 --head=HEAD
+
+# ----------------------------------------------------
+# 3. ENTORNO DE PRODUCCIÓN (En tu office-pc y quirúrgico)
+# ----------------------------------------------------
+deploy_to_production:
+  stage: deploy_production
+  # Redirigimos el trabajo a tu máquina
+  tags:
+    - office-pc
+  only:
+    - /^release\/.*$/
+  environment:
+    name: production
+  when: manual
+  # APAGAMOS la configuración de la nube para usar tu Docker local
+  variables:
+    DOCKER_HOST: ""
+    DOCKER_TLS_CERTDIR: ""
+  services: []
+  before_script:
+    - *install_deps
+    - echo "$LEVEL_REGISTRY_PASS" | docker login -u "$LEVEL_REGISTRY_USER" --password-stdin $LEVEL_REGISTRY_URL
+    - docker buildx create --use --name multiarch-builder
+  script:
+    # Comparamos contra main para desplegar solo lo que incluye el release
+    - pnpm exec nx affected -t deploy --configuration=production --base=main

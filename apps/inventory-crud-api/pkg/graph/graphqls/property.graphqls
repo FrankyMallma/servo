@@ -1,0 +1,17 @@
+type Property {
+  id: ID!
+  name: String!
+  created_at: String!
+  updated_at: String!
+  type: String!
+}
+
+input NewProperty {
+  name: String!
+  type: String!
+}
+
+input PropertyFilters {
+  search_name: String
+  #id: ID
+}

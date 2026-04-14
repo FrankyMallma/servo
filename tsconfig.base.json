@@ -1,0 +1,36 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@admin/*": ["apps/admin-web/*"],
+      "@blog/*": ["apps/blog-web/src/*"],
+      "@hoses/*": ["apps/hoses-web/*"],
+      "@products/*": ["apps/products-web/*"],
+      "@sci/*": ["apps/sci-web/*"],
+      "@web/*": ["apps/web/*"],
+      "@inventory/*": ["apps/inventory-web/src/*"],
+      "astro-components": ["libs/astro-components/index.ts"],
+      "helpers": ["libs/helpers/src/index.ts"],
+      "ui-components": ["libs/ui-components/src/index.ts"],
+      "ui-contexts": ["libs/ui-contexts/src/index.ts"],
+      "node-helpers": ["libs/node-helpers/src/index.ts"],
+      "react-ui": ["libs/react-ui-components/src/index.ts"],
+      "react-ui/server": ["libs/react-ui-components/src/server.ts"],
+      "react-helpers": ["libs/react-helpers/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

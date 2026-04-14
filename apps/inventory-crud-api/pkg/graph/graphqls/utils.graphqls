@@ -1,0 +1,16 @@
+input RangeDateFilter {
+  from: String!
+  to: String!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  startCursor: ID!
+  endCursor: ID!
+}
+
+type NewPageInfo {
+  hasNextPage: Boolean!
+  startCursor: Int!
+  endCursor: Int!
+}

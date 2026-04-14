@@ -1,0 +1,10 @@
+type Location {
+  id: ID!
+  name: String!
+  parent_id: String!
+  parent: Location
+}
+
+input LocationFilters {
+  id: ID
+}

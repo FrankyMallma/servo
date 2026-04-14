@@ -1,0 +1,71 @@
+type ProductsConnection {
+  edges: [ProductsEdge!]!
+  pageInfo: NewPageInfo!
+  totalCount: Int!
+}
+
+type ProductsEdge {
+  cursor: Int!
+  node: Product!
+}
+
+type Product {
+  id: ID!
+  sku: String!
+  name: String!
+  description: String!
+  category: Category!
+  properties: [ProductProperty!]!
+  supplier: Supplier!
+  supplier_price: Float!
+  last_supplier_price: String!
+  wholesale_price: Float!
+  last_wholesale_price: String!
+  retail_price: Float!
+  last_retail_price: String!
+  almacen1_stock: Float!
+  almacen2_stock: Float!
+  created_at: String!
+  updated_at: String!
+}
+
+type ProductProperty {
+  id: ID!
+  product_id: ID!
+  property_id: ID!
+  property: Property!
+  value: String!
+}
+
+input ProductFilters {
+  category: CategoryFilters
+  search: String
+}
+
+input NewProduct {
+  sku: String!
+  name: String!
+  description: String!
+  category_id: ID!
+  supplier_id: ID!
+}
+
+input NewProductProperty {
+  product_id: ID!
+  property_id: ID!
+  value: String
+}
+
+input UpdateProductProperty {
+  product_id: ID
+  property_id: ID
+  value: String
+}
+
+input UpdateProduct {
+  sku: String
+  name: String
+  description: String
+  category_id: ID
+  supplier_id: ID
+}

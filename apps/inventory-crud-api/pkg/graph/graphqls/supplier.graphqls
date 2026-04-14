@@ -1,0 +1,31 @@
+type SuppliersConnection {
+  edges: [SuppliersEdge!]!
+  pageInfo: NewPageInfo!
+  totalCount: Int!
+}
+
+type SuppliersEdge {
+  cursor: Int!
+  node: Supplier!
+}
+
+type Supplier {
+  id: ID!
+  company_name: String!
+  contact: String!
+}
+
+input SupplierFilters {
+  search_name_or_ruc: String!
+}
+
+input NewSupplier {
+  company_name: String!
+  contact: String!
+}
+
+input UpdateSupplier {
+  company_name: String
+  contact: String
+}
+
